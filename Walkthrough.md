@@ -25,8 +25,8 @@ Software:
 8. open spiflash.ino with arduino IDE (`File > Open...`)
 9. run Verify
 10. run Upload
-  -- if you get the error `Teensy did not respond to a USB-based request to automatically reboot`
+-- if you get the error `Teensy did not respond to a USB-based request to automatically reboot`
 
------
+------------------
 
   3. set up udev rules to give non-root users permission to use the Teensy device: `sudo cp 49-teensy.rules /etc/udev/rules.d/`
