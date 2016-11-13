@@ -4,6 +4,7 @@ Hardware:
 * Teensy 3.2
 
 Software:
+
 1. Qubes OS (this documentation uses 3.2)
 2. create dedicated Debian-8 `flashing` qube (appvm) (dedicated because we will install software not in the debian repos)
 3. install arduino IDE: follow [teensyduino installation steps](https://www.pjrc.com/teensy/td_download.html)
