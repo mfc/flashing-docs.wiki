@@ -4,9 +4,9 @@ Hardware:
 * Teensy 3.2
 
 Software:
-* Qubes OS (this documentation uses 3.2)
-* dedicated Debian-8 `flashing` qube (appvm) (dedicated because we will install software not in the debian repos)
-* install arduino IDE: follow [teensyduino installation steps](https://www.pjrc.com/teensy/td_download.html)
+1. Qubes OS (this documentation uses 3.2)
+2. create dedicated Debian-8 `flashing` qube (appvm) (dedicated because we will install software not in the debian repos)
+3. install arduino IDE: follow [teensyduino installation steps](https://www.pjrc.com/teensy/td_download.html)
   1. download [arduino 64bit Linux version]http://www.arduino.cc/en/Main/Software]
   2. extract the files with `tar -xf arduino-{version number}-linux64.tar.xz`
   3. install `./install.sh`
@@ -14,17 +14,17 @@ Software:
   5. run teensyduino installer `./TeensyduinoInstall.linux64`
     -- select location where you installed arduino
     -- install all libraries
-* use [USB passthrough](https://www.qubes-os.org/doc/usb/#attaching-a-single-usb-device-to-a-qube-usb-passthrough) to attach the teensy to your dedicated `flashing` qube.
+4. use [USB passthrough](https://www.qubes-os.org/doc/usb/#attaching-a-single-usb-device-to-a-qube-usb-passthrough) to attach the teensy to your dedicated `flashing` qube.
   1. run `qvm-usb` to find the device number for your teensy
   2. attach the teensy to your `flashing` qube: `qvm-usb -a flashing sys-usb:#-#` where `#` is the correct device numbers you found in `qvm-usb`
-* set-up arduino IDE
+5. set-up arduino IDE
   1.  run `./arduino`. the first time you run `arduino` it may ask you add yourself to the "dialout" group to be able to upload code to an Arduino microcontroller over the USB port.
   2. select Teensy 3.2 under `Tools > Board > Teensy 3.2 / 3.1`
-* download the [SPI Flash reader](https://bitbucket.org/hudson/spiflash/downloads) for the Teensy 3.2 by [Trammel Hudson](https://trmm.net/SPI_flash)
-* unzip if necessary, ensure all files are in a folder called `spiflash`
-* open spiflash.ino with arduino IDE (`File > Open...`)
-* run Verify
-* run Upload
+6. download the [SPI Flash reader](https://bitbucket.org/hudson/spiflash/downloads) for the Teensy 3.2 by [Trammel Hudson](https://trmm.net/SPI_flash)
+7. unzip if necessary, ensure all files are in a folder called `spiflash`
+8. open spiflash.ino with arduino IDE (`File > Open...`)
+9. run Verify
+10. run Upload
   -- if you get the error `Teensy did not respond to a USB-based request to automatically reboot`
 
 -----
