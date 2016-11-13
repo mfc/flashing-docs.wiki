@@ -39,6 +39,8 @@ Hardware:
 
 # Building Heads
 
+`sudo apt-get install bison flex`
+
 1. [Download Heads](https://github.com/osresearch/heads)
   - unzip if necessary
 2. build Heads
