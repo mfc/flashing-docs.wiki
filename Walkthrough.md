@@ -26,7 +26,7 @@ Software:
 8. open spiflash.ino with arduino IDE (`File > Open...`)
 9. run Verify
 10. run Upload
-  - if you get the error `Teensy did not respond to a USB-based request to automatically reboot`
+  - if you get the error `Teensy did not respond to a USB-based request to automatically reboot`, running `user@dom0$ qvm-usb -a flashing sys-usb:#-#` seems to reboot the Teensy. the program button on the teensy doesn't seem to be acknowledged by the Arduino IDE.
 
 ------------------
 
