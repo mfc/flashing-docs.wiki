@@ -33,6 +33,10 @@ Hardware:
 
   3. set up udev rules to give non-root users permission to use the Teensy device: `sudo cp 49-teensy.rules /etc/udev/rules.d/`
 
+# Solder Pomona 8-SOIC clip to Teensy
+
+...
+
 # Building Heads
 
 1. [Download Heads](https://github.com/osresearch/heads)
