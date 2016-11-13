@@ -2,8 +2,9 @@ Hardware:
 * Pomona 8-SOIC clip
 * wires
 * Teensy 3.2
+* soldering iron
 
-Software:
+# Setting up the SPI programmer
 
 1. Qubes OS (this documentation uses 3.2)
 2. create dedicated Debian-8 `flashing` qube (appvm) (dedicated because we will install software not in the debian repos)
@@ -31,3 +32,11 @@ Software:
 ------------------
 
   3. set up udev rules to give non-root users permission to use the Teensy device: `sudo cp 49-teensy.rules /etc/udev/rules.d/`
+
+# Setting up Heads
+
+...
+
+# Flashing Heads on an x230
+
+...
