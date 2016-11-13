@@ -38,5 +38,6 @@ Hardware:
 ...
 
 # Flashing Heads on an x230
+`sudo apt-get install pv minicom`
 
 ...
