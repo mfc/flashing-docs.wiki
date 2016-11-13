@@ -21,5 +21,12 @@ Software:
   1.  run `./arduino`. the first time you run `arduino` it may ask you add yourself to the "dialout" group to be able to upload code to an Arduino microcontroller over the USB port.
   2. select Teensy 3.2 under `Tools > Board > Teensy 3.2 / 3.1`
 * download the [SPI Flash reader](https://bitbucket.org/hudson/spiflash/downloads) for the Teensy 3.2 by [Trammel Hudson](https://trmm.net/SPI_flash)
+* unzip if necessary, ensure all files are in a folder called `spiflash`
+* open spiflash.ino with arduino IDE (`File > Open...`)
+* run Verify
+* run Upload
+  -- if you get the error `Teensy did not respond to a USB-based request to automatically reboot`
+
+-----
 
   3. set up udev rules to give non-root users permission to use the Teensy device: `sudo cp 49-teensy.rules /etc/udev/rules.d/`
