@@ -12,8 +12,8 @@ Software:
   3. install `./install.sh`
   4. download teensyduino x86 64bit
   5. run teensyduino installer `./TeensyduinoInstall.linux64`
-    -- select location where you installed arduino
-    -- install all libraries
+    - select location where you installed arduino
+    - install all libraries
 4. use [USB passthrough](https://www.qubes-os.org/doc/usb/#attaching-a-single-usb-device-to-a-qube-usb-passthrough) to attach the teensy to your dedicated `flashing` qube.
   1. run `qvm-usb` to find the device number for your teensy
   2. attach the teensy to your `flashing` qube: `qvm-usb -a flashing sys-usb:#-#` where `#` is the correct device numbers you found in `qvm-usb`
@@ -25,7 +25,7 @@ Software:
 8. open spiflash.ino with arduino IDE (`File > Open...`)
 9. run Verify
 10. run Upload
--- if you get the error `Teensy did not respond to a USB-based request to automatically reboot`
+  - if you get the error `Teensy did not respond to a USB-based request to automatically reboot`
 
 ------------------
 
