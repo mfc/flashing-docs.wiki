@@ -51,6 +51,8 @@ in dedicated Fedora 24 `build-heads` template:
 3. build Heads
   - run `make` in heads folder
 
+F24 error: `bzImage too big`, likely this issue: https://github.com/osresearch/heads/issues/33
+
 # Install Qubes OS on to-be-flashed x230
 
 ...
