@@ -38,14 +38,12 @@ alternative is to use [Raspberry Pi](https://www.flashrom.org/RaspberryPi) or [B
 
 # Building Heads
 
-`sudo apt-get install bison flex`
-
 1. [Download Heads](https://github.com/osresearch/heads)
   - unzip if necessary
 2. build Heads
   - run `make` in heads folder
 
-encountering errors doing with with Debian 8 template. will try Fedora 24 next and then Fedora 23 (known to work).
+encountering errors doing with with Debian 8 template. will try Fedora 24 next and then Fedora 23 ([known to work](https://github.com/osresearch/heads/issues/33#issuecomment-249731810)).
 
 # Install Qubes OS on to-be-flashed x230
 
