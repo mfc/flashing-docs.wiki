@@ -47,6 +47,11 @@ Hardware:
   - run `make` in heads folder
 ...
 
+# Install Qubes OS on to-be-flashed x230
+
+You currently can't install Qubes on a Heads machine:
+https://github.com/QubesOS/qubes-issues/issues/1594
+
 # Flashing Heads on an x230
 `sudo apt-get install pv minicom`
 
