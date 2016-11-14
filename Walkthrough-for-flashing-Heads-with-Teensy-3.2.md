@@ -9,7 +9,7 @@ Hardware:
 1. Qubes OS (this documentation uses 3.2)
 2. create dedicated Debian-8 `heads` qube (appvm) (dedicated because we will install software not in the debian repos)
 3. install arduino IDE: follow [teensyduino installation steps](https://www.pjrc.com/teensy/td_download.html)
-  1. download [arduino 64bit Linux version]http://www.arduino.cc/en/Main/Software]
+  1. download [arduino 64bit Linux version](http://www.arduino.cc/en/Main/Software)
   2. extract the files with `tar -xf arduino-{version number}-linux64.tar.xz`
   3. install `./install.sh`
   4. download teensyduino x86 64bit
