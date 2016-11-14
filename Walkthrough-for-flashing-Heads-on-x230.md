@@ -38,12 +38,15 @@ alternative is to use [Raspberry Pi](https://www.flashrom.org/RaspberryPi) or [B
 
 # Building Heads
 
-1. [Download Heads](https://github.com/osresearch/heads)
-  - unzip if necessary
-2. build Heads
-  - run `make` in heads folder
-
 encountering errors doing with Debian 8 template. will try Fedora 24 next and then Fedora 23 ([known to work](https://github.com/osresearch/heads/issues/33#issuecomment-249731810)).
+
+in dedicated Fedora 24 `build-heads` template:
+
+1. `sudo dnf install @development-tools`
+2. [Download Heads](https://github.com/osresearch/heads)
+  - unzip if necessary
+3. build Heads
+  - run `make` in heads folder
 
 # Install Qubes OS on to-be-flashed x230
 
