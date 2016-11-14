@@ -32,7 +32,10 @@ Hardware:
 
 # Connect Pomona 8-SOIC clip to Teensy
 
-trying to find documentation...
+resources:
+https://trmm.net/SPI_flash#Pinout
+https://www.pjrc.com/teensy/pinout.html (3.2 section)
+https://docs.google.com/spreadsheets/d/1LSi0c17iqtvpKuNSYksMG306_FpWdJcniSRR6aGNNYQ/edit#gid=95008987
 
 alternative is to use [Raspberry Pi](https://www.flashrom.org/RaspberryPi) or [BeagleBone Black](https://www.coreboot.org/BeagleBone_Black_-_screwdriver) instead, which seem better documented.
 
