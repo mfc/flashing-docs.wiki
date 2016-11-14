@@ -42,7 +42,7 @@ encountering errors doing with Debian 8 template. will try Fedora 24 next and th
 
 in dedicated Fedora 24 `build-heads` template:
 
-1. `sudo dnf install @development-tools`
+1. `sudo dnf install @development-tools bison clang flex m4 zlib`
 2. [Download Heads](https://github.com/osresearch/heads)
   - unzip if necessary
 3. build Heads
