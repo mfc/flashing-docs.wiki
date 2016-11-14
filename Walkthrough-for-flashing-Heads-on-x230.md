@@ -3,6 +3,7 @@ Hardware:
 * wires
 * Teensy 3.2
 * soldering iron
+* x230
 
 # Setting up the SPI programmer
 
