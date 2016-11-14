@@ -12,7 +12,7 @@ Hardware:
   1. download [arduino 64bit Linux version](http://www.arduino.cc/en/Main/Software)
   2. extract the files with `tar -xf arduino-{version number}-linux64.tar.xz`
   3. install `./install.sh`
-  4. download teensyduino x86 64bit
+  4. download [teensyduino x86 64bit](https://www.pjrc.com/teensy/td_download.html)
   5. run teensyduino installer `./TeensyduinoInstall.linux64`
     - select location where you installed arduino
     - install all libraries
