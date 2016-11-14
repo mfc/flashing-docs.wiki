@@ -30,9 +30,11 @@ Hardware:
 11. run Upload
   - if you get the error `Teensy did not respond to a USB-based request to automatically reboot`, running `user@dom0$ qvm-usb -a flashing sys-usb:#-#` seems to reboot the Teensy. the program button on the teensy doesn't seem to be acknowledged by the Arduino IDE.
 
-# Solder Pomona 8-SOIC clip to Teensy
+# Connect Pomona 8-SOIC clip to Teensy
 
-...
+trying to find documentation...
+
+alternative is to use [Raspberry Pi](https://www.flashrom.org/RaspberryPi) or [BeagleBone Black](https://www.coreboot.org/BeagleBone_Black_-_screwdriver) instead, which seem better documented.
 
 # Building Heads
 
