@@ -7,7 +7,7 @@ Hardware:
 # Setting up the SPI programmer
 
 1. Qubes OS (this documentation uses 3.2)
-2. create dedicated Debian-8 `heads` qube (appvm) (dedicated because we will install software not in the debian repos)
+2. create dedicated Debian-8 `flashing` qube (appvm) (dedicated because we will install software not in the debian repos)
 3. install arduino IDE: follow [teensyduino installation steps](https://www.pjrc.com/teensy/td_download.html)
   1. download [arduino 64bit Linux version](http://www.arduino.cc/en/Main/Software)
   2. extract the files with `tar -xf arduino-{version number}-linux64.tar.xz`
@@ -17,9 +17,9 @@ Hardware:
     - select location where you installed arduino
     - install all libraries
 4. (unclear if necessary) set up udev rules to give non-root users permission to use the Teensy device: `sudo cp 49-teensy.rules /etc/udev/rules.d/`
-5. use [USB passthrough](https://www.qubes-os.org/doc/usb/#attaching-a-single-usb-device-to-a-qube-usb-passthrough) to attach the teensy to your dedicated `heads` qube.
+5. use [USB passthrough](https://www.qubes-os.org/doc/usb/#attaching-a-single-usb-device-to-a-qube-usb-passthrough) to attach the teensy to your dedicated `flashing` qube.
   1. run `qvm-usb` to find the device number for your teensy
-  2. attach the teensy to your `heads` qube: `qvm-usb -a heads sys-usb:#-#` where `#` is the correct device numbers you found in `qvm-usb`
+  2. attach the teensy to your `flashing` qube: `qvm-usb -a flashing sys-usb:#-#` where `#` is the correct device numbers you found in `qvm-usb`
 6. set-up arduino IDE
   1.  run `./arduino`. the first time you run `arduino` it may ask you add yourself to the "dialout" group to be able to upload code to an Arduino microcontroller over the USB port.
   2. select Teensy 3.2 under `Tools > Board > Teensy 3.2 / 3.1`
@@ -44,7 +44,8 @@ alternative is to use [Raspberry Pi](https://www.flashrom.org/RaspberryPi) or [B
   - unzip if necessary
 2. build Heads
   - run `make` in heads folder
-...
+
+encountering errors doing with with Debian 8 template. will try Fedora 24 next and then Fedora 23 (known to work).
 
 # Install Qubes OS on to-be-flashed x230
 
