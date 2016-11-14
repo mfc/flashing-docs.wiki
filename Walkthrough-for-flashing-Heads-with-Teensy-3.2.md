@@ -16,22 +16,19 @@ Hardware:
   5. run teensyduino installer `./TeensyduinoInstall.linux64`
     - select location where you installed arduino
     - install all libraries
-4. use [USB passthrough](https://www.qubes-os.org/doc/usb/#attaching-a-single-usb-device-to-a-qube-usb-passthrough) to attach the teensy to your dedicated `heads` qube.
+4. (unclear if necessary) set up udev rules to give non-root users permission to use the Teensy device: `sudo cp 49-teensy.rules /etc/udev/rules.d/`
+5. use [USB passthrough](https://www.qubes-os.org/doc/usb/#attaching-a-single-usb-device-to-a-qube-usb-passthrough) to attach the teensy to your dedicated `heads` qube.
   1. run `qvm-usb` to find the device number for your teensy
   2. attach the teensy to your `heads` qube: `qvm-usb -a heads sys-usb:#-#` where `#` is the correct device numbers you found in `qvm-usb`
-5. set-up arduino IDE
+6. set-up arduino IDE
   1.  run `./arduino`. the first time you run `arduino` it may ask you add yourself to the "dialout" group to be able to upload code to an Arduino microcontroller over the USB port.
   2. select Teensy 3.2 under `Tools > Board > Teensy 3.2 / 3.1`
-6. download the [SPI Flash reader](https://bitbucket.org/hudson/spiflash/downloads) for the Teensy 3.2 by [Trammel Hudson](https://trmm.net/SPI_flash)
-7. unzip if necessary, ensure all files are in a folder called `spiflash`
-8. open spiflash.ino with arduino IDE (`File > Open...`)
-9. run Verify
-10. run Upload
+7. download the [SPI Flash reader](https://bitbucket.org/hudson/spiflash/downloads) for the Teensy 3.2 by [Trammel Hudson](https://trmm.net/SPI_flash)
+8. unzip if necessary, ensure all files are in a folder called `spiflash`
+9. open spiflash.ino with arduino IDE (`File > Open...`)
+10. run Verify
+11. run Upload
   - if you get the error `Teensy did not respond to a USB-based request to automatically reboot`, running `user@dom0$ qvm-usb -a flashing sys-usb:#-#` seems to reboot the Teensy. the program button on the teensy doesn't seem to be acknowledged by the Arduino IDE.
-
-------------------
-
-  3. set up udev rules to give non-root users permission to use the Teensy device: `sudo cp 49-teensy.rules /etc/udev/rules.d/`
 
 # Solder Pomona 8-SOIC clip to Teensy
 
