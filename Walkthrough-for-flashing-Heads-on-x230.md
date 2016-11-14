@@ -15,7 +15,7 @@ Hardware:
   4. download [teensyduino x86 64bit](https://www.pjrc.com/teensy/td_download.html)
   5. run teensyduino installer `./TeensyduinoInstall.linux64`
     - select location where you installed arduino
-    - install all libraries
+    - install all libraries (in future probably only need to install spiflash)
 4. (unclear if necessary) set up udev rules to give non-root users permission to use the Teensy device: `sudo cp 49-teensy.rules /etc/udev/rules.d/`
 5. use [USB passthrough](https://www.qubes-os.org/doc/usb/#attaching-a-single-usb-device-to-a-qube-usb-passthrough) to attach the teensy to your dedicated `flashing` qube.
   1. run `qvm-usb` to find the device number for your teensy
