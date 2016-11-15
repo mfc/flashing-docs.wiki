@@ -53,7 +53,7 @@ in dedicated Fedora 24 `build-heads` qube:
 4. build Heads
   - run `make` in heads folder
 
-F24 error: `bzImage too big`, likely this issue: https://github.com/osresearch/heads/issues/33
+F24 error: `bzImage too big`, likely [this issue](https://github.com/osresearch/heads/issues/33), [this patch may work](https://github.com/osresearch/heads/issues/33#issuecomment-249731810)
 
 in dedicated Fedora 23 `heads` qube:
 
@@ -61,10 +61,10 @@ in dedicated Fedora 23 `heads` qube:
 2. `sudo dnf install @development-tools bison clang flex m4 zlib zlib-devel perl-Digest perl-Digest-MD5`
 3. [Download Heads](https://github.com/osresearch/heads)
   - unzip if necessary
-4. build Heads
+4. Edit the makefile following [this comment](https://github.com/osresearch/heads/issues/33#issuecomment-249731810)
+5. build Heads
   - run `make` in heads folder
-
-F23 error: `bzImage too big`, likely this issue: https://github.com/osresearch/heads/issues/33
+6. `x230.rom` created 
 
 # Install Qubes OS on to-be-flashed x230
 
