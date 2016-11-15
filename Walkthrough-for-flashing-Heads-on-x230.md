@@ -44,12 +44,13 @@ alternative is to use [Raspberry Pi](https://www.flashrom.org/RaspberryPi) or [B
 
 encountering errors doing with Debian 8 template. will try Fedora 24 next and then Fedora 23 ([known to work](https://github.com/osresearch/heads/issues/33#issuecomment-249731810)).
 
-in dedicated Fedora 24 `build-heads` template:
+in dedicated Fedora 24 `build-heads` qube:
 
-1. `sudo dnf install @development-tools bison clang flex m4 zlib zlib-devel`
-2. [Download Heads](https://github.com/osresearch/heads)
+1. increase size of qube to `4096 MB`
+2. `sudo dnf install @development-tools bison clang flex m4 zlib zlib-devel`
+3. [Download Heads](https://github.com/osresearch/heads)
   - unzip if necessary
-3. build Heads
+4. build Heads
   - run `make` in heads folder
 
 F24 error: `bzImage too big`, likely this issue: https://github.com/osresearch/heads/issues/33
