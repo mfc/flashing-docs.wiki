@@ -40,6 +40,14 @@ resources:
 
 alternative is to use [Raspberry Pi](https://www.flashrom.org/RaspberryPi) or [BeagleBone Black](https://www.coreboot.org/BeagleBone_Black_-_screwdriver) instead, which seem better documented.
 
+# Raspberry Pi
+
+1. install [Raspbian](https://www.raspberrypi.org/documentation/installation/installing-images/linux.md)
+2. run `modprobe spi_bcm2708
+modprobe spidev`
+
+http://elinux.org/RPi_Low-level_peripherals#Model_A.2B.2C_B.2B_and_B2
+
 # Building Heads
 
 encountering errors doing with Debian 8 template. will try Fedora 24 next and then Fedora 23 ([known to work](https://github.com/osresearch/heads/issues/33#issuecomment-249731810)).
