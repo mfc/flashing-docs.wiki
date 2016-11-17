@@ -83,5 +83,5 @@ in dedicated Fedora 23 `heads` qube:
 
 https://trmm.net/Installing_Heads
 https://www.coreboot.org/Board:lenovo/x230#Flashing
-
+http://elinux.org/RPi_Low-level_peripherals#Model_A.2B.2C_B.2B_and_B2
 ...
