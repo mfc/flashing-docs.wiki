@@ -82,5 +82,6 @@ in dedicated Fedora 23 `heads` qube:
 `sudo apt-get install pv minicom`
 
 https://trmm.net/Installing_Heads
+https://www.coreboot.org/Board:lenovo/x230#Flashing
 
 ...
