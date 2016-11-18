@@ -1,4 +1,54 @@
 Hardware:
+* Raspberry Pi 3 Model B
+* wires
+* Pomona 8-SOIC chip clip
+
+# Set up Raspberry Pi
+
+1. install [Raspbian](https://www.raspberrypi.org/documentation/installation/installing-images/linux.md)
+2. run `modprobe spi_bcm2708
+modprobe spidev`
+
+# Connect Pomona clip to Raspberry Pi
+
+https://www.coreboot.org/Board:lenovo/x230#Flashing
+http://elinux.org/RPi_Low-level_peripherals#Model_A.2B.2C_B.2B_and_B2
+https://www.bios-mods.com/forum/Thread-Thinkpad-X230-Can-t-read-BIOS-CHIP-using-Raspberry-PI-and-8pin-CLIP
+chip is supposedly (need to confirm):
+[MX25L3206E, page 7](http://www.zlgmcu.com/mxic/pdf/NOR_Flash_c/MX25L3206E_DS_EN.pdf)
+WP and HOLD should go to 3.3V? - https://www.bios-mods.com/forum/Thread-Thinkpad-X230-Can-t-read-BIOS-CHIP-using-Raspberry-PI-and-8pin-CLIP
+https://www.bios-mods.com/forum/Thread-REQUEST-Lenovo-Thinkpad-X230-Whitelist-removal?pid=91787#pid91787
+https://www.raspberrypi.org/documentation/hardware/raspberrypi/spi/README.md
+
+# Building Heads
+
+in dedicated Fedora 23 `heads` qube:
+
+1. increase size of qube to `5120 MB`
+2. `sudo dnf install @development-tools bison clang flex m4 zlib zlib-devel perl-Digest perl-Digest-MD5`
+3. [Download Heads](https://github.com/osresearch/heads)
+  - unzip if necessary
+4. Edit the makefile following [this comment](https://github.com/osresearch/heads/issues/33#issuecomment-249731810)
+5. build Heads
+  - run `make` in heads folder
+6. `x230.rom` created 
+
+# Install Qubes OS on to-be-flashed x230
+
+...
+
+# Flashing Heads on an x230
+`sudo apt-get install pv minicom`
+
+https://trmm.net/Installing_Heads
+
+...
+
+--------------------------
+
+# parking lot
+
+Hardware:
 * Pomona 8-SOIC clip
 * wires
 * Teensy 3.2
@@ -40,23 +90,7 @@ resources:
 
 alternative is to use [Raspberry Pi](https://www.flashrom.org/RaspberryPi) or [BeagleBone Black](https://www.coreboot.org/BeagleBone_Black_-_screwdriver) instead, which seem better documented.
 
-# Raspberry Pi
-
-1. install [Raspbian](https://www.raspberrypi.org/documentation/installation/installing-images/linux.md)
-2. run `modprobe spi_bcm2708
-modprobe spidev`
-
-# Connect Pomona clip to Raspberry Pi
-
-https://www.coreboot.org/Board:lenovo/x230#Flashing
-http://elinux.org/RPi_Low-level_peripherals#Model_A.2B.2C_B.2B_and_B2
-https://www.bios-mods.com/forum/Thread-Thinkpad-X230-Can-t-read-BIOS-CHIP-using-Raspberry-PI-and-8pin-CLIP
-chip is supposedly (need to confirm):
-[MX25L3206E, page 7](http://www.zlgmcu.com/mxic/pdf/NOR_Flash_c/MX25L3206E_DS_EN.pdf)
-WP and HOLD should go to 3.3V? - https://www.bios-mods.com/forum/Thread-Thinkpad-X230-Can-t-read-BIOS-CHIP-using-Raspberry-PI-and-8pin-CLIP
-https://www.bios-mods.com/forum/Thread-REQUEST-Lenovo-Thinkpad-X230-Whitelist-removal?pid=91787#pid91787
-
-# Building Heads
+# Building Heads not in F23
 
 encountering errors doing with Debian 8 template. will try Fedora 24 next and then Fedora 23 ([known to work](https://github.com/osresearch/heads/issues/33#issuecomment-249731810)).
 
@@ -70,25 +104,3 @@ in dedicated Fedora 24 `build-heads` qube:
   - run `make` in heads folder
 
 F24 error: `bzImage too big`, likely [this issue](https://github.com/osresearch/heads/issues/33), [this patch may work](https://github.com/osresearch/heads/issues/33#issuecomment-249731810)
-
-in dedicated Fedora 23 `heads` qube:
-
-1. increase size of qube to `5120 MB`
-2. `sudo dnf install @development-tools bison clang flex m4 zlib zlib-devel perl-Digest perl-Digest-MD5`
-3. [Download Heads](https://github.com/osresearch/heads)
-  - unzip if necessary
-4. Edit the makefile following [this comment](https://github.com/osresearch/heads/issues/33#issuecomment-249731810)
-5. build Heads
-  - run `make` in heads folder
-6. `x230.rom` created 
-
-# Install Qubes OS on to-be-flashed x230
-
-...
-
-# Flashing Heads on an x230
-`sudo apt-get install pv minicom`
-
-https://trmm.net/Installing_Heads
-
-...
