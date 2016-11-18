@@ -52,8 +52,8 @@ https://www.coreboot.org/Board:lenovo/x230#Flashing
 http://elinux.org/RPi_Low-level_peripherals#Model_A.2B.2C_B.2B_and_B2
 https://www.bios-mods.com/forum/Thread-Thinkpad-X230-Can-t-read-BIOS-CHIP-using-Raspberry-PI-and-8pin-CLIP
 chip is supposedly (need to confirm):
-[MX25L3206E](http://www.zlgmcu.com/mxic/pdf/NOR_Flash_c/MX25L3206E_DS_EN.pdf)
-WP and HOLD should go to 3.3V - https://www.bios-mods.com/forum/Thread-Thinkpad-X230-Can-t-read-BIOS-CHIP-using-Raspberry-PI-and-8pin-CLIP
+[MX25L3206E, page 7](http://www.zlgmcu.com/mxic/pdf/NOR_Flash_c/MX25L3206E_DS_EN.pdf)
+WP and HOLD should go to 3.3V? - https://www.bios-mods.com/forum/Thread-Thinkpad-X230-Can-t-read-BIOS-CHIP-using-Raspberry-PI-and-8pin-CLIP
 
 # Building Heads
 
