@@ -37,6 +37,7 @@ in dedicated Fedora 23 `heads` qube:
 3. [Download Heads](https://github.com/osresearch/heads)
   - unzip if necessary
 4. Edit the makefile following [this comment](https://github.com/osresearch/heads/issues/33#issuecomment-249731810)
+ - comment out the line `initrd_bins += initrd/bin/dmsetup` so: `#initrd_bins += initrd/bin/dmsetup`
 5. build Heads
   - run `make` in heads folder
 6. `x230.rom` created 
