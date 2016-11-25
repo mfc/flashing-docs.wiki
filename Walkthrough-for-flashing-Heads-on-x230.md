@@ -6,10 +6,19 @@ Hardware:
 # Set up Raspberry Pi
 
 1. install [Raspbian](https://www.raspberrypi.org/documentation/installation/installing-images/linux.md)
-2. run `sudo raspi-config`, enable SPI under Advanced and then spidev will be enabled. Or use GUI with Start Menu >  Preferences > Raspberry Pi Configuration, select Interfaces, then select Enabled for SPI.
+2. Enable SPI by Start Menu >  Preferences > Raspberry Pi Configuration, select Interfaces, then select Enabled for SPI. or through command line with `sudo raspi-config`, enable SPI under Advanced and then spidev will be enabled.
+
+# install Flashrom
+
+3. `sudo apt-get update`
+4. download [latest stable version of Flashrom](https://download.flashrom.org/releases/flashrom-0.9.9.tar.bz2) and [its associated signature](https://download.flashrom.org/releases/flashrom-0.9.9.tar.bz2.asc)
+5. download coreboot/flashrom developer keys: `gpg --recv-keys 0x45D34CCF6785FC01 0x918F0230023DF00B`
+6. verify flashrom `gpg --verify flashrom-0.9.9.tar.bz2.asc flashrom-0.9.9.tar.bz2`
+
 3. `sudo apt-get update`
 4. `sudo apt-get install build-essential pciutils usbutils libpci-dev libusb-dev libftdi1 libftdi-dev zlib1g-dev subversion`
 5. `svn co svn://flashrom.org/flashrom/trunk flashrom`
+5. `svn co https://code.coreboot.org/svn/flashrom/trunk flashrom`
 6. `cd flashrom`
 7. `make`
 6. `sudo modprobe spi_bcm2708`
