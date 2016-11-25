@@ -6,8 +6,16 @@ Hardware:
 # Set up Raspberry Pi
 
 1. install [Raspbian](https://www.raspberrypi.org/documentation/installation/installing-images/linux.md)
-2. run `modprobe spi_bcm2708
-modprobe spidev`
+2. run `sudo raspi-config`, enable SPI under Advanced and then spidev will be enabled. Or use GUI with Start Menu >  Preferences > Raspberry Pi Configuration, select Interfaces, then select Enabled for SPI.
+3. `sudo apt-get update`
+4. `sudo apt-get install build-essential pciutils usbutils libpci-dev libusb-dev libftdi1 libftdi-dev zlib1g-dev subversion`
+5. `svn co svn://flashrom.org/flashrom/trunk flashrom`
+6. `cd flashrom`
+7. `make`
+6. `sudo modprobe spi_bcm2708`
+9. `sudo modprobe spidev`
+
+* https://libreboot.org/docs/install/rpi_setup.html
 
 # Connect Pomona clip to Raspberry Pi
 
@@ -19,10 +27,6 @@ modprobe spidev`
 * WP and HOLD should go to 3.3V? - https://www.bios-mods.com/forum/Thread-Thinkpad-X230-Can-t-read-BIOS-CHIP-using-Raspberry-PI-and-8pin-CLIP
 * https://www.bios-mods.com/forum/Thread-REQUEST-Lenovo-Thinkpad-X230-Whitelist-removal?pid=91787#pid91787
 * https://www.raspberrypi.org/documentation/hardware/raspberrypi/spi/README.md
-
-* https://libreboot.org/docs/install/rpi_setup.html
-
-do `sudo raspi-config`, enable SPI under Advanced and then spidev will be enabled.
 
 # Building Heads
 
