@@ -3,40 +3,6 @@ Hardware:
 * wires
 * Pomona 8-SOIC chip clip
 
-# Set up Raspberry Pi
-
-1. install [Raspbian](https://www.raspberrypi.org/documentation/installation/installing-images/linux.md)
-2. Enable SPI by Start Menu >  Preferences > Raspberry Pi Configuration, select Interfaces, then select Enabled for SPI. or through command line with `sudo raspi-config`, enable SPI under Advanced and then spidev will be enabled.
-
-# install Flashrom
-
-3. `sudo apt-get update`
-4. download [latest stable version of Flashrom](https://download.flashrom.org/releases/flashrom-0.9.9.tar.bz2) and [its associated signature](https://download.flashrom.org/releases/flashrom-0.9.9.tar.bz2.asc)
-5. download coreboot/flashrom developer keys: `gpg --recv-keys 0x45D34CCF6785FC01 0x918F0230023DF00B`
-6. verify flashrom `gpg --verify flashrom-0.9.9.tar.bz2.asc flashrom-0.9.9.tar.bz2`
-
-3. `sudo apt-get update`
-4. `sudo apt-get install build-essential pciutils usbutils libpci-dev libusb-dev libftdi1 libftdi-dev zlib1g-dev subversion`
-5. `svn co svn://flashrom.org/flashrom/trunk flashrom`
-5. `svn co https://code.coreboot.org/svn/flashrom/trunk flashrom`
-6. `cd flashrom`
-7. `make`
-6. `sudo modprobe spi_bcm2708`
-9. `sudo modprobe spidev`
-
-* https://libreboot.org/docs/install/rpi_setup.html
-
-# Connect Pomona clip to Raspberry Pi
-
-* https://www.coreboot.org/Board:lenovo/x230#Flashing
-* http://elinux.org/RPi_Low-level_peripherals#Model_A.2B.2C_B.2B_and_B2
-* https://www.bios-mods.com/forum/Thread-Thinkpad-X230-Can-t-read-BIOS-CHIP-using-Raspberry-PI-and-8pin-CLIP
-* chip is supposedly (need to confirm):
-* [MX25L3206E, page 7](http://www.zlgmcu.com/mxic/pdf/NOR_Flash_c/MX25L3206E_DS_EN.pdf)
-* WP and HOLD should go to 3.3V? - https://www.bios-mods.com/forum/Thread-Thinkpad-X230-Can-t-read-BIOS-CHIP-using-Raspberry-PI-and-8pin-CLIP
-* https://www.bios-mods.com/forum/Thread-REQUEST-Lenovo-Thinkpad-X230-Whitelist-removal?pid=91787#pid91787
-* https://www.raspberrypi.org/documentation/hardware/raspberrypi/spi/README.md
-
 # Building Heads
 
 in dedicated Fedora 23 `heads` qube:
@@ -53,7 +19,55 @@ in dedicated Fedora 23 `heads` qube:
 
 # Install Qubes OS on to-be-flashed x230
 
-...
+Follow the official instructions for installing Qubes on the to-be-flash x230: https://www.qubes-os.org/doc/installation-guide/
+
+# Set up Raspberry Pi
+
+1. install [Raspbian](https://www.raspberrypi.org/documentation/installation/installing-images/linux.md)
+2. Enable SPI by Start Menu >  Preferences > Raspberry Pi Configuration, select Interfaces, then select Enabled for SPI. or through command line with `sudo raspi-config`, enable SPI under Advanced and then spidev will be enabled.
+
+# install Flashrom
+
+* following: https://libreboot.org/docs/install/rpi_setup.html
+
+3. `sudo apt-get update`
+4. download [latest stable version of Flashrom](https://download.flashrom.org/releases/flashrom-0.9.9.tar.bz2) and [its associated signature](https://download.flashrom.org/releases/flashrom-0.9.9.tar.bz2.asc)
+5. download coreboot/flashrom developer keys: `gpg --recv-keys 0x45D34CCF6785FC01 0x918F0230023DF00B`
+6. verify flashrom `gpg --verify flashrom-0.9.9.tar.bz2.asc flashrom-0.9.9.tar.bz2`
+7. extract `tar -xf flashrom-0.9.9.tar.bz2`
+6. `cd flashrom`
+7. `make`
+6. `sudo modprobe spi_bcm2708`
+9. `sudo modprobe spidev`
+
+# Connect Pomona clip to Raspberry Pi
+
+* https://www.coreboot.org/Board:lenovo/x230#Flashing
+* http://elinux.org/RPi_Low-level_peripherals#Model_A.2B.2C_B.2B_and_B2
+* https://www.bios-mods.com/forum/Thread-Thinkpad-X230-Can-t-read-BIOS-CHIP-using-Raspberry-PI-and-8pin-CLIP
+* chip is supposedly (need to confirm):
+* [MX25L3206E, page 7](http://www.zlgmcu.com/mxic/pdf/NOR_Flash_c/MX25L3206E_DS_EN.pdf)
+* WP and HOLD should go to 3.3V? - https://www.bios-mods.com/forum/Thread-Thinkpad-X230-Can-t-read-BIOS-CHIP-using-Raspberry-PI-and-8pin-CLIP
+* https://www.bios-mods.com/forum/Thread-REQUEST-Lenovo-Thinkpad-X230-Whitelist-removal?pid=91787#pid91787
+* https://www.raspberrypi.org/documentation/hardware/raspberrypi/spi/README.md
+
+# backup existing BIOS
+
+First, visually inspect (with a magnifying glass) the type of flashchip on the motherboard.
+
+If your chip is an SST, run this command:
+
+sudo ./flashrom -p linux_spi:dev=/dev/spidev0.0 -r test.rom
+If your chip is a Macronix, run this command:
+
+sudo ./flashrom -c "MX25L1605" -p linux_spi:dev=/dev/spidev0.0 -r test.rom
+Next, check the md5sum of the dump:
+
+md5sum test.rom
+Run the flashrom command again to make a second dump. Then, check the md5sum of the second dump:
+
+md5sum test.rom
+If the md5sums match after three tries, flashrom has managed to read the flashchip precisely (but not always accurately). You may try and flash Heads now.
 
 # Flashing Heads on an x230
 `sudo apt-get install pv minicom`
