@@ -53,20 +53,15 @@ Follow the official instructions for installing Qubes on the to-be-flash x230: h
 
 # backup existing BIOS
 
-First, visually inspect (with a magnifying glass) the type of flashchip on the motherboard.
+First, visually inspect (with a magnifying glass) the type of flashchip on the motherboard. The x230 should have a Marconix MX25L3206E.
 
-If your chip is an SST, run this command:
+`sudo ./flashrom -c "MX25L1605" -p linux_spi:dev=/dev/spidev0.0 -r test.rom`
 
-sudo ./flashrom -p linux_spi:dev=/dev/spidev0.0 -r test.rom
-If your chip is a Macronix, run this command:
-
-sudo ./flashrom -c "MX25L1605" -p linux_spi:dev=/dev/spidev0.0 -r test.rom
 Next, check the md5sum of the dump:
+`md5sum test.rom`
 
-md5sum test.rom
-Run the flashrom command again to make a second dump. Then, check the md5sum of the second dump:
+Run the flashrom command again to make a second dump. Then, check the md5sum of the second dump.
 
-md5sum test.rom
 If the md5sums match after three tries, flashrom has managed to read the flashchip precisely (but not always accurately). You may try and flash Heads now.
 
 # Flashing Heads on an x230
