@@ -31,6 +31,7 @@ Follow the official instructions for installing Qubes on the to-be-flash x230: h
 * following: https://libreboot.org/docs/install/rpi_setup.html
 
 3. `sudo apt-get update`
+4. `sudo apt-get install libusb-1.0`
 4. download [latest stable version of Flashrom](https://download.flashrom.org/releases/flashrom-0.9.9.tar.bz2) and [its associated signature](https://download.flashrom.org/releases/flashrom-0.9.9.tar.bz2.asc)
 5. download coreboot/flashrom developer keys: `gpg --recv-keys 0x45D34CCF6785FC01 0x918F0230023DF00B`
 6. verify flashrom `gpg --verify flashrom-0.9.9.tar.bz2.asc flashrom-0.9.9.tar.bz2`
