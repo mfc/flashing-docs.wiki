@@ -52,11 +52,15 @@ Follow the official instructions for installing Qubes on the to-be-flash x230: h
 * https://www.bios-mods.com/forum/Thread-REQUEST-Lenovo-Thinkpad-X230-Whitelist-removal?pid=91787#pid91787
 * https://www.raspberrypi.org/documentation/hardware/raspberrypi/spi/README.md
 
+# connect Pomona Clip to x230
+
+
+
 # backup existing BIOS
 
-First, visually inspect (with a magnifying glass) the type of flashchip on the motherboard. The x230 should have a Marconix MX25L3206E.
+First, visually inspect the type of flashchip on the motherboard. The x230 should have a Marconix MX25L3206E and  MX25L6406E.
 
-`sudo ./flashrom -c "MX25L1605" -p linux_spi:dev=/dev/spidev0.0 -r test.rom`
+`sudo ./flashrom -c "MX25L3206E/MX25L3208E" -p linux_spi:dev=/dev/spidev0.0 -r test.rom`
 
 Next, check the md5sum of the dump:
 `md5sum test.rom`
