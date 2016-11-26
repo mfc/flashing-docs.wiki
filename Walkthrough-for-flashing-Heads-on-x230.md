@@ -38,8 +38,6 @@ Follow the official instructions for installing Qubes on the to-be-flash x230: h
 7. extract `tar -xf flashrom-0.9.9.tar.bz2`
 6. `cd flashrom`
 7. `make`
-6. `sudo modprobe spi_bcm2708`
-9. `sudo modprobe spidev`
 
 turn off raspberry pi
 
