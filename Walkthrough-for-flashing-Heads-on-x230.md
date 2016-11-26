@@ -64,9 +64,21 @@ we are interested in the MX25L3206E, which is "above" the other chip, closer to 
 
 ground is lower-left if you are facing the x230.
 
+[image]
+
 Connect clip.
 
 turn on Raspberry Pi.
+
+# get power supply right for Rspberry P and chip
+
+currently:
+power -> Raspberry Pi -> chip => not working, as chip draws too much power from Raspberry Pi
+
+alternative strategy:
+use Wake-on-LAN:
+* https://www.bios-mods.com/forum/Thread-REQUEST-Lenovo-Thinkpad-X230-Whitelist-removal?pid=91134#pid91134
+* https://www.bios-mods.com/forum/Thread-REQUEST-Lenovo-Thinkpad-X230-Whitelist-removal?pid=91787#pid91787
 
 # backup existing BIOS
 
