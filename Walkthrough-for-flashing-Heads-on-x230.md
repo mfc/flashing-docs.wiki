@@ -88,6 +88,8 @@ use Wake-on-LAN:
 * https://www.bios-mods.com/forum/Thread-REQUEST-Lenovo-Thinkpad-X230-Whitelist-removal?pid=91134#pid91134
 * https://www.bios-mods.com/forum/Thread-REQUEST-Lenovo-Thinkpad-X230-Whitelist-removal?pid=91787#pid91787
 
+this isn't a good strategy because WoL is not a feature of Heads, so once flashed we won't be able to flash it again.
+
 # backup existing BIOS
 
 `sudo ./flashrom -c "MX25L3206E/MX25L3208E" -p linux_spi:dev=/dev/spidev0.0 -r test.rom`
