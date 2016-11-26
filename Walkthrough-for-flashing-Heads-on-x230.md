@@ -58,6 +58,14 @@ keep Raspberry Pi off.
 
 # connect Pomona Clip to x230
 
+disassemble thinkpad:
+![https://blog.noq2.net/content/images/corebooting-x230-0001.jpg]
+
+![https://farm9.static.flickr.com/8584/28653973936_9cffb2a34e.jpg]
+
+![https://farm8.static.flickr.com/7667/28608155181_fa4a2bfe45.jpg]
+Flip up the retainer and pull blue tab
+
 inspect the type of flashchip on the motherboard, the x230 should have a Marconix MX25L3206E (where BIOS is) and MX25L6406E (where ME is).
 
 we are interested in the MX25L3206E, which is "above" the other chip, closer to the screen.
