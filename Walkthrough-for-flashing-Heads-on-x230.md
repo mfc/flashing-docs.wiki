@@ -82,22 +82,19 @@ turn on Raspberry Pi.
 
 # get power supply right for Rspberry P and chip
 
-currently:
-power -> Raspberry Pi -> chip => not working, as chip draws too much power from Raspberry Pi
-
-alternative strategy:
+current strategy:
 use Wake-on-LAN:
 * https://www.bios-mods.com/forum/Thread-REQUEST-Lenovo-Thinkpad-X230-Whitelist-removal?pid=91134#pid91134
 * https://www.bios-mods.com/forum/Thread-REQUEST-Lenovo-Thinkpad-X230-Whitelist-removal?pid=91787#pid91787
 
-this isn't a good strategy because WoL is not a feature of Heads, so once flashed we won't be able to flash it again.
+alternative ([not recommended by experts](https://www.coreboot.org/pipermail/coreboot/2016-December/082592.html)):
+power -> Raspberry Pi -> chip => not working, as chip draws too much power from Raspberry Pi
 
 # backup existing BIOS
 
-
 Check that it can be read successfully. If you cannot read the chip and receive an error similar to "no EEPROM Detected" or "0x0 Chip detected" then you may want to try powering off your PI, and switching the two pins which are connected to the IO ports.
 
-`sudo ./flashrom -c "MX25L3206E/MX25L3208E" -p linux_spi:dev=/dev/spidev0.0 -r test.rom`
+`sudo? ./flashrom -c "MX25L3206E/MX25L3208E" -p linux_spi:dev=/dev/spidev0.0 -r test.rom`
 
 Next, check the md5sum of the dump:
 `md5sum test.rom`
