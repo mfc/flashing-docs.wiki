@@ -94,6 +94,9 @@ this isn't a good strategy because WoL is not a feature of Heads, so once flashe
 
 # backup existing BIOS
 
+
+Check that it can be read successfully. If you cannot read the chip and receive an error similar to "no EEPROM Detected" or "0x0 Chip detected" then you may want to try powering off your PI, and switching the two pins which are connected to the IO ports.
+
 `sudo ./flashrom -c "MX25L3206E/MX25L3208E" -p linux_spi:dev=/dev/spidev0.0 -r test.rom`
 
 Next, check the md5sum of the dump:
