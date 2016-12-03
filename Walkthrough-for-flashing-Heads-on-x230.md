@@ -87,6 +87,8 @@ use Wake-on-LAN:
 * https://www.bios-mods.com/forum/Thread-REQUEST-Lenovo-Thinkpad-X230-Whitelist-removal?pid=91134#pid91134
 * https://www.bios-mods.com/forum/Thread-REQUEST-Lenovo-Thinkpad-X230-Whitelist-removal?pid=91787#pid91787
 
+[power RPi through to-be-flashed x230](https://www.bios-mods.com/forum/Thread-Thinkpad-X230-Can-t-read-BIOS-CHIP-using-Raspberry-PI-and-8pin-CLIP?pid=104417#pid104417)
+
 alternative ([not recommended by experts](https://www.coreboot.org/pipermail/coreboot/2016-December/082592.html)):
 power -> Raspberry Pi -> chip => not working, as chip draws too much power from Raspberry Pi
 
