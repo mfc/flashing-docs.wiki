@@ -1,5 +1,6 @@
 Hardware:
 * Raspberry Pi 3 Model B
+* micro-USB cable for powering the Raspberry Pi
 * female-to-female jumper wires
 * Pomona 8-SOIC chip clip
 * Thinkpad x230
@@ -112,19 +113,17 @@ which is:
 | empty | 21
 | empty | 24
 
-# get power supply right for Raspberry Pi and chip
+# set up appropriate power for Raspberry Pi and x230 board for chip
 
-If you have already gone into the x230 BIOS to enable Wake on LAN.
+You should have already gone into the x230 BIOS to enable Wake on LAN. With the x230 battery removed, plug in AC power and connect the x230 to a live ethernet connection via the ethernet cable. "live" just means that the computer (or wall socket) it is connected to is on. The green RJ45 (ethernet) light should turn on, signaling that the board is powered. The computer itself should remain off (no BIOS screen, etc).
 
-use Wake-on-LAN:
+While it is [recommended](https://www.bios-mods.com/forum/Thread-Thinkpad-X230-Can-t-read-BIOS-CHIP-using-Raspberry-PI-and-8pin-CLIP?pid=104417#pid104417) to power the Raspberry Pi through to-be-flashed x230, I was unable to do so (the Raspberry Pi did not turn on). I was able to power the Raspberry Pi by connecting it to a wall outlet via the micro-USB cable. You should test out powering the RPi with the Pomona Clip detached from the x230, so that you are just booting the RPi, and you can see whether or not it is receiving adequate power. If on boot there is a yellow lightning bolt in the upper right corner that means that your RPi is not receiving enough power -- try a different (shorter) micro-USB cable, try a wall outlet rather than plugging it into a computer.
+
+Wake-on-LAN is the preferred method to power the board that the chip is on, the alternative is powering the board from the Raspberry Pi itself, this is [not recommended by experts](https://www.coreboot.org/pipermail/coreboot/2016-December/082592.html). 
+
+from:
 * https://www.bios-mods.com/forum/Thread-REQUEST-Lenovo-Thinkpad-X230-Whitelist-removal?pid=91134#pid91134
 * https://www.bios-mods.com/forum/Thread-REQUEST-Lenovo-Thinkpad-X230-Whitelist-removal?pid=91787#pid91787
-
-[power RPi through to-be-flashed x230](https://www.bios-mods.com/forum/Thread-Thinkpad-X230-Can-t-read-BIOS-CHIP-using-Raspberry-PI-and-8pin-CLIP?pid=104417#pid104417)
-
-
-alternative ([not recommended by experts](https://www.coreboot.org/pipermail/coreboot/2016-December/082592.html)):
-power -> Raspberry Pi -> chip => not working, as chip draws too much power from Raspberry Pi
 
 # backup existing BIOS
 
@@ -149,7 +148,7 @@ You may try and flash Heads now.
 
 # Flashing Heads on an x230
 
-./flashrom -c "MX25L3206E/MX25L3208E" -p linux_spi:dev=/dev/spidev0.0 -w /path/to/x230.rom
+`./flashrom -c "MX25L3206E/MX25L3208E" -p linux_spi:dev=/dev/spidev0.0 -w /path/to/x230.rom`
 
 ...
 
