@@ -1,7 +1,10 @@
 Hardware:
 * Raspberry Pi 3 Model B
-* wires
+* female-to-female jumper wires
 * Pomona 8-SOIC chip clip
+* Thinkpad x230
+* ethernet cable
+* computer with ethernet port
 
 # Building Heads
 
@@ -43,20 +46,35 @@ turn off raspberry pi
 
 # Connect Pomona clip to Raspberry Pi
 
-* https://www.coreboot.org/Board:lenovo/x230#Flashing
-* http://elinux.org/RPi_Low-level_peripherals#Model_A.2B.2C_B.2B_and_B2
-* https://www.bios-mods.com/forum/Thread-Thinkpad-X230-Can-t-read-BIOS-CHIP-using-Raspberry-PI-and-8pin-CLIP
-* chip is supposedly (need to confirm):
-* [MX25L3206E, page 7](http://www.zlgmcu.com/mxic/pdf/NOR_Flash_c/MX25L3206E_DS_EN.pdf)
-* WP and HOLD should go to 3.3V? - https://www.bios-mods.com/forum/Thread-Thinkpad-X230-Can-t-read-BIOS-CHIP-using-Raspberry-PI-and-8pin-CLIP
-* https://www.bios-mods.com/forum/Thread-REQUEST-Lenovo-Thinkpad-X230-Whitelist-removal?pid=91787#pid91787
-* https://www.raspberrypi.org/documentation/hardware/raspberrypi/spi/README.md
+Looking at the Raspberry Pi with USB ports facing you/down, the expansion headers are on your upper right of the board. Counting the header numbers goes Left-to-Right, then Up-to-Down. So:
 
-keep Raspberry Pi off.
+|left|right
+|---|---
+| 1 | 2
+| 3 | 4
+| 5 | 6
+etc.
 
-# connect Pomona Clip to x230
+Following the [Raspberry Pi SPI header instructions](https://www.flashrom.org/RaspberryPi#Connecting_the_flash_chip), connect the jumper wires to the following headers: 19, 21, 23, 24, 25.
 
-disassemble thinkpad:
+Now looking at the Pomona 8-SOIC clip, these wires will go:
+
+| left | right
+|---|---
+| 19 | 25
+| 23 | empty
+| empty | 21
+| empty | 24
+
+# prepare x230 and expose BIOS chip
+
+Before disassembling the x230, we can go into the BIOS to enable a few options we need. We can do this after disasssmblying the x230 as well.
+
+In the x230, go into BIOS (enter on boot, then F1) and go to:
+* Network > enable Wake on LAN (Ethernet LAN Option ROM can stay disabled)
+* USB > Always on USB Charge in Off Mode (to power RPi -- this did not work for me but you can try)
+
+Now unplug the x230, remove the battery, and disassemble the thinkpad:
 ![https://blog.noq2.net/content/images/corebooting-x230-0001.jpg]
 from https://blog.noq2.net/corebooting-thinkpad-x230.html
 
@@ -66,49 +84,72 @@ from: https://trmm.net/Installing_Heads
 ![https://farm8.static.flickr.com/7667/28608155181_fa4a2bfe45.jpg]
 from: https://trmm.net/Installing_Heads
 
-Flip up the retainer and pull blue tab
+Flip up the retainer and pull blue tab.
 
-inspect the type of flashchip on the motherboard, the x230 should have a Marconix MX25L3206E (where BIOS is) and MX25L6406E (where ME is).
+Inspect the type of flashchip on the motherboard, the x230 should have a Marconix MX25L3206E (where BIOS is) and MX25L6406E (where ME is).
 
 we are interested in the MX25L3206E, which is "above" the other chip, closer to the screen.
 
-ground is lower-left if you are facing the x230.
+# connect Pomona clip to MX25L3206E chip
 
-[image]
+See [page 7](http://www.zlgmcu.com/mxic/pdf/NOR_Flash_c/MX25L3206E_DS_EN.pdf) (save/edit image to put directly here), confirm the dot on the chip is away from the screen closer to you on your x230. This means ground (GND) is the upper-right connection if you are facing the x230.
 
-Connect clip.
+Attach the Pomona clip to the MX25L3206E chip, with GND to the upper-right.
 
-turn on Raspberry Pi.
+| left | right
+|---|---
+| SI/SIO0  | GND
+| SCLK | empty
+| empty | SO/SIO1
+| empty | CS#
 
-# get power supply right for Rspberry P and chip
+which is:
 
-current strategy:
+| left | right
+|---|---
+| 19 | 25
+| 23 | empty
+| empty | 21
+| empty | 24
+
+# get power supply right for Raspberry Pi and chip
+
+If you have already gone into the x230 BIOS to enable Wake on LAN.
+
 use Wake-on-LAN:
 * https://www.bios-mods.com/forum/Thread-REQUEST-Lenovo-Thinkpad-X230-Whitelist-removal?pid=91134#pid91134
 * https://www.bios-mods.com/forum/Thread-REQUEST-Lenovo-Thinkpad-X230-Whitelist-removal?pid=91787#pid91787
 
 [power RPi through to-be-flashed x230](https://www.bios-mods.com/forum/Thread-Thinkpad-X230-Can-t-read-BIOS-CHIP-using-Raspberry-PI-and-8pin-CLIP?pid=104417#pid104417)
 
+
 alternative ([not recommended by experts](https://www.coreboot.org/pipermail/coreboot/2016-December/082592.html)):
 power -> Raspberry Pi -> chip => not working, as chip draws too much power from Raspberry Pi
 
 # backup existing BIOS
 
-Check that it can be read successfully. If you cannot read the chip and receive an error similar to "no EEPROM Detected" or "0x0 Chip detected" then you may want to try powering off your PI, and switching the two pins which are connected to the IO ports.
+Check that it can be read successfully. If you cannot read the chip and receive an error similar to "no EEPROM Detected" or "0x0 Chip detected" then you may want to ensure you Raspberry Pi has adequate power (the flashing yellow lightning bolt in the upper-right means it is not being provided sufficient power). You can try switching the two pins 19 and 21.
 
-`sudo? ./flashrom -c "MX25L3206E/MX25L3208E" -p linux_spi:dev=/dev/spidev0.0 -r test.rom`
+`./flashrom -c "MX25L3206E/MX25L3208E" -p linux_spi:dev=/dev/spidev0.0 -r backup1.rom`
 
-Next, check the md5sum of the dump:
-`md5sum test.rom`
+Run the flashrom command again to make a second dump:
 
-Run the flashrom command again to make a second dump. Then, check the md5sum of the second dump.
+`./flashrom -c "MX25L3206E/MX25L3208E" -p linux_spi:dev=/dev/spidev0.0 -r backup2.rom`
 
-If the md5sums match after three tries, flashrom has managed to read the flashchip precisely (but not always accurately). You may try and flash Heads now.
+Now run diff to see if they match:
+
+`diff backup1.rom backup2.rom`
+
+If you receive no output, that means that they match. Alternatively, you can take `sha1sum` of `md5sum` of the two files to see if they match:
+
+`sha1sum backup1.rom`
+`sha1sum backup2.rom`
+
+You may try and flash Heads now.
 
 # Flashing Heads on an x230
-`sudo apt-get install pv minicom`
 
-https://trmm.net/Installing_Heads
+./flashrom -c "MX25L3206E/MX25L3208E" -p linux_spi:dev=/dev/spidev0.0 -w /path/to/x230.rom
 
 ...
 
@@ -172,3 +213,13 @@ in dedicated Fedora 24 `build-heads` qube:
   - run `make` in heads folder
 
 F24 error: `bzImage too big`, likely [this issue](https://github.com/osresearch/heads/issues/33), [this patch may work](https://github.com/osresearch/heads/issues/33#issuecomment-249731810)
+
+--------------
+
+* https://www.coreboot.org/Board:lenovo/x230#Flashing
+* http://elinux.org/RPi_Low-level_peripherals#Model_A.2B.2C_B.2B_and_B2
+* https://www.bios-mods.com/forum/Thread-Thinkpad-X230-Can-t-read-BIOS-CHIP-using-Raspberry-PI-and-8pin-CLIP
+
+* WP and HOLD should go to 3.3V? - https://www.bios-mods.com/forum/Thread-Thinkpad-X230-Can-t-read-BIOS-CHIP-using-Raspberry-PI-and-8pin-CLIP
+* https://www.bios-mods.com/forum/Thread-REQUEST-Lenovo-Thinkpad-X230-Whitelist-removal?pid=91787#pid91787
+* https://www.raspberrypi.org/documentation/hardware/raspberrypi/spi/README.md
