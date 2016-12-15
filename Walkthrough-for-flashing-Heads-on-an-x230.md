@@ -12,7 +12,7 @@ Hardware:
 in dedicated Fedora 23 `heads` qube:
 
 1. increase size of qube to `5120 MB`
-2. `sudo dnf install @development-tools bison clang flex m4 zlib zlib-devel perl-Digest perl-Digest-MD5`
+2. `sudo dnf install @development-tools bison clang flex m4 zlib zlib-devel perl-Digest perl-Digest-MD5 patch`
 3. [Download Heads](https://github.com/osresearch/heads)
   - unzip if necessary
 4. Edit the makefile following [this comment](https://github.com/osresearch/heads/issues/33#issuecomment-249731810)
