@@ -1,11 +1,15 @@
 Hardware:
 * Raspberry Pi 3 Model B
-* micro-USB cable for powering the Raspberry Pi
+  * micro-USB cable for powering the Raspberry Pi
+  * USB keyboard
+  * USB mouse
+  * HDMI cable + monitor
 * female-to-female jumper wires
 * Pomona 8-SOIC chip clip
 * Thinkpad x230
+  * power cable
 * ethernet cable
-* computer with ethernet port
+* device with live ethernet port
 
 # Building Heads
 
