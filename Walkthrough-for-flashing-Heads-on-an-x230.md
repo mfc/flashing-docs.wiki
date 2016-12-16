@@ -1,4 +1,4 @@
-# Hardware
+# Required Hardware
 * Raspberry Pi 3 Model B
   * micro-USB cable for powering the Raspberry Pi
   * USB keyboard
@@ -14,15 +14,15 @@
 # Table of Contents:
 
 1. [Building Heads](#building-heads)
-1. Install Qubes OS on to-be-flashed x230
-1. Set-up Raspberry Pi
-1. Install Flashrom
-1. Connect Pomona clip to Raspberry Pi
-1. Prepare x230 and expose BIOS chip
-1. Connect Pomona clip to MX25L3206E chip
-1. Set up appropriate power for Raspberry Pi and x230 board for chip
-1. Backup existing BIOS
-1. Flash Heads on an x230
+1. [Install Qubes OS on to-be-flashed x230](#Install-Qubes-OS-on-to-be-flashed-x230)
+1. [Set-up Raspberry Pi](#Set-up-Raspberry-Pi)
+1. [Install Flashrom](#Install-Flashrom)
+1. [Connect Pomona clip to Raspberry Pi](#Connect-Pomona-clip-to-Raspberry-Pi)
+1. [Prepare x230 and expose BIOS chip](#Prepare-x230-and-expose-BIOS-chip)
+1. [Connect Pomona clip to MX25L3206E chip](#Connect-Pomona-clip-to-MX25L3206E-chip)
+1. [Set up appropriate power for Raspberry Pi and x230 board for chip](#Set-up-appropriate-power-for-Raspberry-Pi-and-x230-board-for-chip)
+1. [Backup existing BIOS](#Backup-existing-BIOS)
+1. [Flash Heads on an x230](#Flash-Heads-on-an-x230)
 
 # Building Heads
 
