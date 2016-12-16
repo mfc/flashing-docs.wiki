@@ -81,13 +81,14 @@ In the x230, go into BIOS (enter on boot, then F1) and go to:
 * (optional) USB > Always on USB Charge in Off Mode (to power RPi -- this did not work for me but you can try)
 
 Now unplug the x230, remove the battery, and disassemble the thinkpad:
-![https://blog.noq2.net/content/images/corebooting-x230-0001.jpg]
+
+![](https://blog.noq2.net/content/images/corebooting-x230-0001.jpg)
 from https://blog.noq2.net/corebooting-thinkpad-x230.html
 
-![https://farm9.static.flickr.com/8584/28653973936_9cffb2a34e.jpg]
+![](https://farm9.static.flickr.com/8584/28653973936_9cffb2a34e.jpg)
 from: https://trmm.net/Installing_Heads
 
-![https://farm8.static.flickr.com/7667/28608155181_fa4a2bfe45.jpg]
+![](https://farm8.static.flickr.com/7667/28608155181_fa4a2bfe45.jpg)
 from: https://trmm.net/Installing_Heads
 
 Flip up the retainer and pull blue tab.
