@@ -174,4 +174,10 @@ You may try and flash Heads now.
 
 `./flashrom -c "MX25L3206E/MX25L3208E" -p linux_spi:dev=/dev/spidev0.0 -w /path/to/x230.rom`
 
-When you get the message `Verifying flash... Verified` you're done!
+When you get the message `Verifying flash... Verified` you have succeeded!
+
+----
+
+Up next, setting up Heads: 
+* [Adding your PGP key](https://trmm.net/Installing_Heads#Adding_your_PGP_key)
+* [Configuring the TPM](https://trmm.net/Installing_Heads#Configuring_the_TPM)
