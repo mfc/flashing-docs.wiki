@@ -164,10 +164,9 @@ Now run diff to see if they match:
 
 `diff backup1.rom backup2.rom`
 
-If you receive no output, that means that they match. Alternatively, you can take `sha1sum` of `md5sum` of the two files to see if they match:
+If you receive no output, they match. Alternatively, you can take a `sha512sum`, `sha1sum`, or `md5sum` of the files to confirm they match:
 
-`sha1sum backup1.rom`
-`sha1sum backup2.rom`
+`sha512sum backup*.rom`
 
 You may try and flash Heads now.
 
@@ -175,4 +174,4 @@ You may try and flash Heads now.
 
 `./flashrom -c "MX25L3206E/MX25L3208E" -p linux_spi:dev=/dev/spidev0.0 -w /path/to/x230.rom`
 
-When you get the message `Verifying flash... Verified` then you're done.
+When you get the message `Verifying flash... Verified` you're done!
