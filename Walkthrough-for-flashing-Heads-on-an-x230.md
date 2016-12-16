@@ -78,7 +78,7 @@ Before disassembling the x230, we can go into the BIOS to enable a few options w
 
 In the x230, go into BIOS (enter on boot, then F1) and go to:
 * Network > enable Wake on LAN (Ethernet LAN Option ROM can stay disabled)
-* USB > Always on USB Charge in Off Mode (to power RPi -- this did not work for me but you can try)
+* (optional) USB > Always on USB Charge in Off Mode (to power RPi -- this did not work for me but you can try)
 
 Now unplug the x230, remove the battery, and disassemble the thinkpad:
 ![https://blog.noq2.net/content/images/corebooting-x230-0001.jpg]
