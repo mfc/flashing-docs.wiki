@@ -13,7 +13,7 @@
 
 # Table of Contents:
 
-1. [Building Heads](#building-heads)
+1. [Build Heads](#build-heads)
 1. [Install Qubes OS on to-be-flashed x230](#install-qubes-os-on-to-be-flashed-x230)
 1. [Set-up Raspberry Pi](#set-up-raspberry-pi)
 1. [Install Flashrom](#install-flashrom)
@@ -24,7 +24,7 @@
 1. [Backup existing BIOS](#backup-existing-bios)
 1. [Flash Heads on an x230](#flash-heads-on-an-x230)
 
-# Building Heads
+# Build Heads
 
 in dedicated Fedora 23 `heads` qube:
 
