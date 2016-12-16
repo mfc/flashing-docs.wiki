@@ -41,7 +41,7 @@ If your build runs into errors of the file being too large, edit the makefile fo
 
 # Install Qubes OS on to-be-flashed x230
 
-Follow the [official instructions](https://www.qubes-os.org/doc/installation-guide/) for installing Qubes on the to-be-flash x230
+Follow the [official instructions](https://www.qubes-os.org/doc/installation-guide/) for installing Qubes on the to-be-flash x230. Installing Qubes after you have flashed the x230 is [more difficult currently](https://github.com/osresearch/heads/issues/27).
 
 # Set up Raspberry Pi
 
