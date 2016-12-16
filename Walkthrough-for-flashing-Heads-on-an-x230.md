@@ -19,11 +19,12 @@ in dedicated Fedora 23 `heads` qube:
 2. `sudo dnf install @development-tools bison clang flex m4 zlib zlib-devel perl-Digest perl-Digest-MD5 patch`
 3. [Download Heads](https://github.com/osresearch/heads)
   - unzip if necessary
-4. Edit the makefile following [this comment](https://github.com/osresearch/heads/issues/33#issuecomment-249731810)
- - comment out the line `initrd_bins += initrd/bin/dmsetup` so: `#initrd_bins += initrd/bin/dmsetup`
 5. build Heads
   - run `make` in heads folder
 6. `x230.rom` created 
+
+If your build runs into errors of the file being too large, edit the makefile following [this comment](https://github.com/osresearch/heads/issues/33#issuecomment-249731810)
+ - comment out the line `initrd_bins += initrd/bin/dmsetup` so: `#initrd_bins += initrd/bin/dmsetup`
 
 # Install Qubes OS on to-be-flashed x230
 
