@@ -11,7 +11,7 @@
 * ethernet cable
 * device with live ethernet port
 
-# Table of Contents:
+# Table of Contents
 
 1. [Build Heads](#build-heads)
 1. [Install Qubes OS on to-be-flashed x230](#install-qubes-os-on-to-be-flashed-x230)
