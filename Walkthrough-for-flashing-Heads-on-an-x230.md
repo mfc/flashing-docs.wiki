@@ -1,4 +1,4 @@
-Hardware:
+# Hardware
 * Raspberry Pi 3 Model B
   * micro-USB cable for powering the Raspberry Pi
   * USB keyboard
@@ -10,6 +10,19 @@ Hardware:
   * power cable
 * ethernet cable
 * device with live ethernet port
+
+# Table of Contents:
+
+1. [Building Heads](#building-heads)
+1. Install Qubes OS on to-be-flashed x230
+1. Set-up Raspberry Pi
+1. Install Flashrom
+1. Connect Pomona clip to Raspberry Pi
+1. Prepare x230 and expose BIOS chip
+1. Connect Pomona clip to MX25L3206E chip
+1. Set up appropriate power for Raspberry Pi and x230 board for chip
+1. Backup existing BIOS
+1. Flash Heads on an x230
 
 # Building Heads
 
@@ -72,7 +85,7 @@ Now looking at the Pomona 8-SOIC clip, these wires will go:
 | empty | 21
 | empty | 24
 
-# prepare x230 and expose BIOS chip
+# Prepare x230 and expose BIOS chip
 
 Before disassembling the x230, we can go into the BIOS to enable a few options we need. We can do this after disasssmblying the x230 as well.
 
@@ -103,7 +116,7 @@ we are interested in the MX25L3206E, which is "above" the other chip, closer to 
 
 * from [page 7](http://www.zlgmcu.com/mxic/pdf/NOR_Flash_c/MX25L3206E_DS_EN.pdf) 
 
-# connect Pomona clip to MX25L3206E chip
+# Connect Pomona clip to MX25L3206E chip
 
 Using a magnified glass or the aid of your cellphone "torch/flashlight", confirm the dot on the chip is away from the screen closer to you on your x230. This means ground (GND) is the upper-right connection if you are facing the x230, so the diagram above should be rotated 180 degrees to accurately represent your perspective of the chip).
 
@@ -125,7 +138,7 @@ which is:
 | empty | 21
 | empty | 24
 
-# set up appropriate power for Raspberry Pi and x230 board for chip
+# Set up appropriate power for Raspberry Pi and x230 board for chip
 
 You should have already gone into the x230 BIOS to enable Wake on LAN. With the x230 battery removed, plug in AC power and connect the x230 to a live ethernet connection via the ethernet cable. "live" just means that the computer (or wall socket) it is connected to is on. The green RJ45 (ethernet) light should turn on, signaling that the board is powered. The computer itself should remain off (no BIOS screen, etc).
 
@@ -137,7 +150,7 @@ from:
 * https://www.bios-mods.com/forum/Thread-REQUEST-Lenovo-Thinkpad-X230-Whitelist-removal?pid=91134#pid91134
 * https://www.bios-mods.com/forum/Thread-REQUEST-Lenovo-Thinkpad-X230-Whitelist-removal?pid=91787#pid91787
 
-# backup existing BIOS
+# Backup existing BIOS
 
 Check that it can be read successfully. If you cannot read the chip and receive an error similar to "no EEPROM Detected" or "0x0 Chip detected" then you may want to ensure you Raspberry Pi has adequate power (the flashing yellow lightning bolt in the upper-right means it is not being provided sufficient power). You can try switching the two pins 19 and 21.
 
@@ -158,7 +171,7 @@ If you receive no output, that means that they match. Alternatively, you can tak
 
 You may try and flash Heads now.
 
-# Flashing Heads on an x230
+# Flash Heads on an x230
 
 `./flashrom -c "MX25L3206E/MX25L3208E" -p linux_spi:dev=/dev/spidev0.0 -w /path/to/x230.rom`
 
