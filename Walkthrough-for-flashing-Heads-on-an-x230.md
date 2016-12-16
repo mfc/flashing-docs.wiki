@@ -83,23 +83,29 @@ In the x230, go into BIOS (enter on boot, then F1) and go to:
 Now unplug the x230, remove the battery, and disassemble the thinkpad:
 
 ![](https://blog.noq2.net/content/images/corebooting-x230-0001.jpg)
-from https://blog.noq2.net/corebooting-thinkpad-x230.html
+* from https://blog.noq2.net/corebooting-thinkpad-x230.html
 
 ![](https://farm9.static.flickr.com/8584/28653973936_9cffb2a34e.jpg)
-from: https://trmm.net/Installing_Heads
+* from: https://trmm.net/Installing_Heads
 
 ![](https://farm8.static.flickr.com/7667/28608155181_fa4a2bfe45.jpg)
-from: https://trmm.net/Installing_Heads
+* from: https://trmm.net/Installing_Heads
 
 Flip up the retainer and pull blue tab.
 
 Inspect the type of flashchip on the motherboard, the x230 should have a Marconix MX25L3206E (where BIOS is) and MX25L6406E (where ME is).
 
-we are interested in the MX25L3206E, which is "above" the other chip, closer to the screen.
+we are interested in the MX25L3206E, which is "above" the other chip, closer to the screen. It should look like the following:
+
+![](https://i.imgsafe.org/3d5e8d7d20.png)
+
+![](https://i.imgsafe.org/3d5f36f6d9.png)
+
+* from [page 7](http://www.zlgmcu.com/mxic/pdf/NOR_Flash_c/MX25L3206E_DS_EN.pdf) 
 
 # connect Pomona clip to MX25L3206E chip
 
-See [page 7](http://www.zlgmcu.com/mxic/pdf/NOR_Flash_c/MX25L3206E_DS_EN.pdf) (save/edit image to put directly here), confirm the dot on the chip is away from the screen closer to you on your x230. This means ground (GND) is the upper-right connection if you are facing the x230.
+Using a magnified glass or the aid of your cellphone "torch/flashlight", confirm the dot on the chip is away from the screen closer to you on your x230. This means ground (GND) is the upper-right connection if you are facing the x230, so the diagram above should be rotated 180 degrees to accurately represent your perspective of the chip).
 
 Attach the Pomona clip to the MX25L3206E chip, with GND to the upper-right.
 
