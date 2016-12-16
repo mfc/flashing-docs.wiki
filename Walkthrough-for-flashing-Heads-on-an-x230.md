@@ -14,15 +14,15 @@
 # Table of Contents:
 
 1. [Building Heads](#building-heads)
-1. [Install Qubes OS on to-be-flashed x230](#Install-Qubes-OS-on-to-be-flashed-x230)
-1. [Set-up Raspberry Pi](#Set-up-Raspberry-Pi)
-1. [Install Flashrom](#Install-Flashrom)
-1. [Connect Pomona clip to Raspberry Pi](#Connect-Pomona-clip-to-Raspberry-Pi)
-1. [Prepare x230 and expose BIOS chip](#Prepare-x230-and-expose-BIOS-chip)
-1. [Connect Pomona clip to MX25L3206E chip](#Connect-Pomona-clip-to-MX25L3206E-chip)
-1. [Set up appropriate power for Raspberry Pi and x230 board for chip](#Set-up-appropriate-power-for-Raspberry-Pi-and-x230-board-for-chip)
-1. [Backup existing BIOS](#Backup-existing-BIOS)
-1. [Flash Heads on an x230](#Flash-Heads-on-an-x230)
+1. [Install Qubes OS on to-be-flashed x230](#install-qubes-os-on-to-be-flashed-x230)
+1. [Set-up Raspberry Pi](#set-up-raspberry-pi)
+1. [Install Flashrom](#install-flashrom)
+1. [Connect Pomona clip to Raspberry Pi](#connect-pomona-clip-to-raspberry-pi)
+1. [Prepare x230 and expose BIOS chip](#prepare-x230-and-expose-bios-chip)
+1. [Connect Pomona clip to MX25L3206E chip](#connect-pomona-clip-to-mx25l3206e-chip)
+1. [Set up appropriate power for Raspberry Pi and x230 board for chip](#set-up-appropriate-power-for-raspberry-pi-and-x230-board-for-chip)
+1. [Backup existing BIOS](#backup-existing-bios)
+1. [Flash Heads on an x230](#flash-heads-on-an-x230)
 
 # Building Heads
 
