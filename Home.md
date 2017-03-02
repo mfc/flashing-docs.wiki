@@ -1,1 +1,1 @@
-Welcome to the flashing-docs wiki!
+please see the [latest version of the guide here](https://github.com/mfc/flashing-docs/blob/master/walkthrough%20for%20flashing%20heads%20on%20an%20x230.md).
